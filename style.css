@@ -792,3 +792,70 @@ button:active {
     font-size: 15px;
 }
 
+
+
+/* About MyCycle - Responsive Design */
+
+.about {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+}
+
+.about p {
+    line-height: 1.7;
+    word-wrap: break-word;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .about {
+        padding: 20px;
+        margin: 16px 0;
+    }
+
+    .about h2 {
+        font-size: 21px;
+    }
+
+    .about p {
+        font-size: 14px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 500px) {
+    .about {
+        padding: 16px;
+        margin: 12px 0;
+        border-radius: 12px;
+    }
+
+    .about h2 {
+        font-size: 19px;
+        line-height: 1.4;
+    }
+
+    .about p {
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 9px;
+    }
+}
+
+/* Small mobile screens */
+@media (max-width: 360px) {
+    .about {
+        padding: 13px;
+    }
+
+    .about h2 {
+        font-size: 18px;
+    }
+
+    .about p {
+        font-size: 13px;
+    }
+}
+
