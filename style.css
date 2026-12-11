@@ -766,3 +766,29 @@ button:active {
         transition: none !important;
     }
 }
+
+
+
+/* About MyCycle */
+
+.about {
+    background: #fff0f5;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 15px;
+    border: 1px solid #f7bfd1;
+}
+
+.about h2 {
+    color: #d9437c;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.about p {
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
