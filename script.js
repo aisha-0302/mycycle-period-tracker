@@ -8,10 +8,7 @@
 const STORAGE_KEY = "myCyclePeriodRecords";
 
 const initialPeriods = [
-    { start: "2026-12-09", end: "", flow: "" },
-    { start: "2026-11-04", end: "", flow: "" },
-    { start: "2026-10-16", end: "", flow: "" },
-    { start: "2026-09-25", end: "", flow: "" }
+
 ];
 
 let periods;
