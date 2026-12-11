@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyCycle - Period Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<header>
+    <h1>🌸 MyCycle</h1>
+    <p>Your cycle, your health, your comfort</p>
+
+
+</header>
+
+
+<main>
+
+    <section class="welcome">
+        <h2>Welcome to MyCycle ❤️</h2>
+        <p>Understand your body. Track your cycle.</p>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="dashboard">
+
+        <div class="card">
+            <h3>Last Period</h3>
+            <p id="lastPeriod">Loading...</p>
+        </div>
+
+        <div class="card">
+            <h3>Cycle Day</h3>
+            <p id="cycleDay">Loading...</p>
+        </div>
+
+        <div class="card">
+            <h3>Next Period</h3>
+            <p id="nextPeriod">Prediction coming soon</p>
+        </div>
+
+    </section>
+
+<section class="countdown">
+    <h2>🌸 Your Next Period</h2>
+    <p id="periodCountdown">
+        Calculating your next period...
+    </p>
+    <p id="predictedPeriodDate"></p>
+    <p id="reminderNotice"></p>
+</section>
+
+
+    <!-- Calendar -->
+    <section class="calendar">
+
+        <h2>📅 My Period Calendar</h2>
+
+        <div class="calendar-header">
+            <button id="prevMonth" type="button">❮</button>
+            <h3 id="monthYear"></h3>
+            <button id="nextMonth" type="button">❯</button>
+        </div>
+
+        <div class="calendar-grid" id="calendarGrid"></div>
+
+        <div class="calendar-legend">
+            <span>🩷 Actual period</span>
+            <span>🔴 Today</span>
+            <span>💜 Predicted period</span>
+        </div>
+
+        <p class="calendar-note">
+            Select a date to record your period.
+        </p>
+
+    </section>
+
+    <!-- Record Period -->
+    <section class="tracker">
+
+        <h2>🩷 Record Your Period</h2>
+
+        <label for="periodDate">Period start date:</label>
+        <input type="date" id="periodDate">
+
+        <label for="periodEndDate">Period end date:</label>
+        <input type="date" id="periodEndDate">
+
+        <label for="flow">Flow intensity:</label>
+
+        <select id="flow">
+            <option value="">Select flow</option>
+            <option value="Light">Light</option>
+            <option value="Medium">Medium</option>
+            <option value="Heavy">Heavy</option>
+        </select>
+
+        <button id="savePeriod" type="button">Save Period</button>
+
+        <button id="cancelEdit" type="button" class="cancel-btn" hidden>
+            Cancel Edit
+        </button>
+
+        <p id="message"></p>
+
+    </section>
+
+    <!-- Period History -->
+    <section class="history">
+
+        <h2>📋 My Period History</h2>
+
+        <div id="historySummary"></div>
+
+        <ul id="periodHistory"></ul>
+
+        <p id="emptyHistory" hidden>
+            No period records available yet.
+        </p>
+
+    </section>
+
+    <!-- Cycle Insights -->
+    <section class="insights">
+
+        <h2>📊 My Cycle Insights</h2>
+
+        <div class="insights-grid">
+
+            <div class="card">
+                <h3>Average Cycle</h3>
+                <p id="averageCycle">Calculating...</p>
+            </div>
+
+            <div class="card">
+                <h3>Average Period</h3>
+                <p id="averageDuration">Calculating...</p>
+            </div>
+
+            <div class="card">
+                <h3>Shortest Cycle</h3>
+                <p id="shortestCycle">Calculating...</p>
+            </div>
+
+            <div class="card">
+                <h3>Longest Cycle</h3>
+                <p id="longestCycle">Calculating...</p>
+            </div>
+
+            <div class="card">
+                <h3>Cycle Pattern</h3>
+                <p id="cyclePattern">Calculating...</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Symptom Tracker -->
+    <section class="symptoms">
+
+        <h2>🌷 Daily Symptom Tracker</h2>
+
+        <p>How are you feeling today?</p>
+
+        <label for="symptomDate">Select Date:</label>
+        <input type="date" id="symptomDate">
+
+        <h3>Select Your Symptoms:</h3>
+
+        <div class="symptom-options">
+
+            <label>
+                <input type="checkbox" value="Cramps"> Cramps
+            </label>
+
+            <label>
+                <input type="checkbox" value="Bloating"> Bloating
+            </label>
+
+            <label>
+                <input type="checkbox" value="Headache"> Headache
+            </label>
+
+            <label>
+                <input type="checkbox" value="Acne"> Acne
+            </label>
+
+            <label>
+                <input type="checkbox" value="Mood Swings"> Mood Swings
+            </label>
+
+            <label>
+                <input type="checkbox" value="Back Pain"> Back Pain
+            </label>
+
+            <label>
+                <input type="checkbox" value="Fatigue"> Fatigue
+            </label>
+
+            <label>
+                <input type="checkbox" value="Breast Tenderness"> Breast Tenderness
+            </label>
+
+        </div>
+
+        <label for="severity">Symptom Severity:</label>
+
+        <select id="severity">
+            <option value="">Select severity</option>
+            <option value="Mild">Mild</option>
+            <option value="Moderate">Moderate</option>
+            <option value="Severe">Severe</option>
+        </select>
+
+        <label for="symptomNotes">Additional Notes:</label>
+
+        <textarea
+            id="symptomNotes"
+            placeholder="Write how you feel today..."
+            rows="4"
+        ></textarea>
+
+        <button id="saveSymptoms" type="button">
+            Save Symptoms
+        </button>
+
+        <p id="symptomMessage"></p>
+
+        <h3>📋 My Symptom History</h3>
+
+        <ul id="symptomHistory"></ul>
+
+        <p id="emptySymptoms" hidden>
+            No symptoms recorded yet.
+        </p>
+
+    </section>
+    <!-- Data Backup Section -->
+<section class="backup">
+
+    <h2>💾 MyCycle Data Backup</h2>
+
+    <p>Keep a safe copy of your period and symptom records.</p>
+
+    <button type="button" id="downloadBackup">
+        Download Backup
+    </button>
+
+    <label for="restoreFile" class="restore-label">
+        Restore Backup
+    </label>
+
+    <input
+        type="file"
+        id="restoreFile"
+        accept=".json,application/json"
+    >
+
+    <p id="backupMessage"></p>
+
+</section>
+<!-- Privacy Section -->
+<section class="privacy">
+    <h2>🔒 Your Privacy Matters</h2>
+
+    <p>
+        Your period and symptom records are stored in your
+        browser on this device.
+    </p>
+
+    <p>
+        MyCycle does not send your personal records to a server.
+    </p>
+
+    <p>
+        Download backups regularly to keep your records safe.
+    </p>
+</section>
+
+</main>
+
+<footer>
+    <p>Made with ❤️ for women's wellness.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

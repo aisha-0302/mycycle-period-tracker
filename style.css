@@ -1,0 +1,768 @@
+
+/* =================================
+   MyCycle - General Reset
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff5f8;
+    color: #444;
+    line-height: 1.5;
+}
+
+/* =================================
+   Header
+================================= */
+
+header {
+    background: #e85d91;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+/* =================================
+   Main Container
+================================= */
+
+main {
+    width: 100%;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+/* =================================
+   Welcome Section
+================================= */
+
+.welcome {
+    text-align: center;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    color: #d9437c;
+    margin-bottom: 10px;
+}
+
+/* =================================
+   Dashboard
+================================= */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+/* =================================
+   Common Cards
+================================= */
+
+.card,
+.tracker,
+.history,
+.calendar,
+.insights,
+.symptoms,
+.backup {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.card h3 {
+    color: #d9437c;
+    margin-bottom: 15px;
+}
+
+.card p {
+    font-size: 18px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+/* =================================
+   Section Headings
+================================= */
+
+.calendar h2,
+.tracker h2,
+.history h2,
+.insights h2,
+.symptoms h2,
+.symptoms h3,
+.backup h2 {
+    color: #d9437c;
+    margin-bottom: 20px;
+}
+
+/* =================================
+   Calendar
+================================= */
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.calendar-header h3 {
+    color: #d9437c;
+    text-align: center;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 7px;
+    text-align: center;
+}
+
+.calendar-grid div {
+    padding: 12px 2px;
+    border-radius: 8px;
+    min-width: 0;
+}
+
+.calendar-grid .weekday {
+    font-weight: bold;
+    color: #d9437c;
+}
+
+.calendar-grid .day {
+    background: #fff5f8;
+    cursor: pointer;
+}
+
+.calendar-grid .day:hover {
+    background: #f8d4e2;
+}
+
+/* Actual Period Days */
+
+.calendar-grid .period-day {
+    background: #f5a6c3;
+    color: #6e1739;
+    font-weight: bold;
+}
+
+.calendar-grid .period-start {
+    outline: 2px solid #d9437c;
+}
+
+/* Today's Date */
+
+.calendar-grid .today {
+    border: 2px solid #e85d91;
+    font-weight: bold;
+}
+
+/* Predicted Period Date */
+
+.calendar-grid .predicted-day {
+    background: #d9b8ff;
+    color: #6425a5;
+    font-weight: bold;
+    border: 2px dashed #9747d3;
+    border-radius: 8px;
+}
+
+/* Calendar Legend */
+
+.calendar-legend {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+    font-size: 14px;
+    flex-wrap: wrap;
+}
+
+.calendar-note {
+    color: #888;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+/* =================================
+   Buttons
+================================= */
+
+button {
+    background: #e85d91;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    transition: background 0.2s ease;
+}
+
+button:hover {
+    background: #d9437c;
+}
+
+button:focus-visible,
+.restore-label:focus-visible {
+    outline: 3px solid #9747d3;
+    outline-offset: 3px;
+}
+
+.delete-btn {
+    background: #dc5470;
+}
+
+.cancel-btn {
+    background: #888;
+    margin-left: 8px;
+}
+
+/* =================================
+   Form Fields
+================================= */
+
+.tracker label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input,
+select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    background: white;
+}
+
+#message {
+    margin-top: 15px;
+    color: #d9437c;
+}
+
+/* =================================
+   Period History
+================================= */
+
+.history ul {
+    margin-top: 15px;
+}
+
+.history li {
+    list-style: none;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.history-info {
+    flex: 1;
+    min-width: 200px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.history-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.history-actions button {
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+#historySummary {
+    color: #777;
+    font-size: 14px;
+}
+
+/* =================================
+   Cycle Insights
+================================= */
+
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+/* =================================
+   Symptom Tracker
+================================= */
+
+.symptoms h3 {
+    margin-top: 20px;
+}
+
+.symptoms p {
+    margin-bottom: 15px;
+}
+
+.symptoms label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.symptoms input[type="date"],
+.symptoms select,
+.symptoms textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+.symptoms textarea {
+    resize: vertical;
+}
+
+/* Symptom Options */
+
+.symptom-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.symptom-options label {
+    background: #fff5f8;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.symptom-options input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+    accent-color: #e85d91;
+}
+
+/* Symptom Buttons */
+
+.symptoms button {
+    margin-top: 15px;
+}
+
+#symptomMessage {
+    color: #d9437c;
+    margin-top: 12px;
+}
+
+/* Symptom History */
+
+#symptomHistory li {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+#symptomHistory button {
+    margin-right: 8px;
+    padding: 8px 14px;
+}
+
+/* =================================
+   Backup and Restore
+================================= */
+
+.backup p {
+    margin-bottom: 15px;
+}
+
+.restore-label {
+    display: inline-block;
+    background: #e85d91;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.restore-label:hover {
+    background: #d9437c;
+}
+
+#restoreFile {
+    display: none;
+}
+
+#backupMessage {
+    color: #d9437c;
+    margin-top: 15px;
+}
+
+/* =================================
+   Privacy Section
+================================= */
+
+.privacy {
+    background: #fff0f5;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.privacy h2 {
+    color: #d9437c;
+    margin-bottom: 15px;
+}
+
+.privacy p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+/* =================================
+   Footer
+================================= */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+}
+
+/* =================================
+   Hidden Elements
+================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+/* =================================
+   Tablet Responsive Design
+================================= */
+
+@media (max-width: 768px) {
+
+    main {
+        margin: 15px auto;
+        padding: 12px;
+    }
+
+    .dashboard,
+    .insights-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card,
+    .tracker,
+    .history,
+    .calendar,
+    .insights,
+    .symptoms,
+    .backup {
+        padding: 20px;
+    }
+
+    .calendar-grid {
+        gap: 5px;
+    }
+
+    .calendar-grid div {
+        padding: 10px 2px;
+    }
+}
+
+/* =================================
+   Mobile Responsive Design
+================================= */
+
+@media (max-width: 500px) {
+
+    header {
+        padding: 20px 12px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    main {
+        margin: 10px auto;
+        padding: 10px;
+    }
+
+    .welcome {
+        padding: 20px 15px;
+    }
+
+    .dashboard,
+    .insights-grid,
+    .symptom-options {
+        grid-template-columns: 1fr;
+    }
+
+    .card,
+    .tracker,
+    .history,
+    .calendar,
+    .insights,
+    .symptoms,
+    .backup,
+    .privacy {
+        padding: 17px;
+        border-radius: 12px;
+        margin-bottom: 18px;
+    }
+
+    .card p {
+        font-size: 16px;
+    }
+
+    .calendar-header {
+        gap: 6px;
+    }
+
+    .calendar-header h3 {
+        font-size: 16px;
+    }
+
+    .calendar-header button {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+
+    .calendar-grid {
+        gap: 3px;
+    }
+
+    .calendar-grid div {
+        padding: 10px 0;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .calendar-legend {
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    button {
+        padding: 11px 15px;
+        font-size: 14px;
+    }
+
+    .history li {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .history-info {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .history-actions {
+        width: 100%;
+    }
+
+    .history-actions button {
+        flex: 1;
+    }
+
+    .symptom-options {
+        gap: 8px;
+    }
+
+    .restore-label {
+        text-align: center;
+        width: 100%;
+    }
+
+    .backup button {
+        width: 100%;
+    }
+
+    .privacy h2 {
+        font-size: 20px;
+    }
+
+    footer {
+        padding: 15px 10px;
+        font-size: 13px;
+    }
+}
+
+/* Period Countdown */
+.countdown {
+    background: #ffe4ed;
+    padding: 22px;
+    margin: 20px 0;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid #f7bfd1;
+}
+
+.countdown h2 {
+    color: #d9437c;
+    margin-bottom: 12px;
+}
+
+#periodCountdown {
+    color: #c52f6c;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+#predictedPeriodDate {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Welcome Message */
+
+.welcome-message {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+}
+
+.welcome-message h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+#welcomeDate {
+    font-size: 15px;
+}
+#reminderNotice {
+    color: #c52f6c;
+    font-weight: bold;
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+
+/* =================================
+   MyCycle - Smooth Animations
+================================= */
+
+/* Page section entrance */
+main > section {
+    animation: fadeUp 0.7s ease both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Gentle countdown movement */
+.countdown {
+    animation: softFloat 4s ease-in-out infinite;
+}
+
+@keyframes softFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Button hover effects */
+button {
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                background-color 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 14px rgba(217, 67, 124, 0.18);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* Calendar date appearance */
+#calendarGrid > * {
+    animation: dateAppear 0.35s ease both;
+}
+
+@keyframes dateAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Reminder highlight */
+#reminderNotice:not(:empty) {
+    animation: reminderGlow 2s ease-in-out infinite;
+}
+
+@keyframes reminderGlow {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.65;
+    }
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
